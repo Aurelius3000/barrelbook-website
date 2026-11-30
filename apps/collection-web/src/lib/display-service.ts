@@ -135,6 +135,15 @@ async function owner({ app, db }: DisplayResources, request: Request) {
   if (!(await db.collection('users').doc(identity.uid).get()).exists) reject(403);
   return identity;
 }
+function displayPhotoPath(location: string, uid: string, bucket: string, bottleId: string) {
+  const path = ownedPhotoPath(location, uid, bucket);
+  const prefix = `users/${uid}/bottles/${bottleId}`;
+  if (!path?.startsWith(prefix)) return null;
+  const suffix = path.slice(prefix.length);
+  // Folder uploads and flat iOS uploads both identify the bottle before the filename.
+  return suffix.startsWith('/') || /^_\d+_\d+(?:\.\d+)?\.jpg$/.test(suffix) ? path : null;
+}
+
 async function snapshotPhoto(bucket: Bucket, path: string, target: DocumentReference, purgeAt: Timestamp) {
   const file = bucket.file(path);
   const [metadata] = await file.getMetadata();
@@ -175,8 +184,8 @@ async function prepare({ db, bucket }: DisplayResources, uid: string, settings: 
     const card = guestCard(bottle, settings, sourceById.get(bottle.id), cards.length + 1);
     const ordered = [bottle.photos[bottle.primaryImageIndex], ...bottle.photos].filter(Boolean);
     for (const location of settings.photos ? new Set(ordered) : []) {
-      const path = ownedPhotoPath(location, uid, bucket.name);
-      if (!path?.startsWith('users/' + uid + '/bottles/' + bottle.id + '/')) continue;
+      const path = displayPhotoPath(location, uid, bucket.name, bottle.id);
+      if (!path) continue;
       const photo = ref.collection('webDisplayPhotos').doc();
       // An unavailable or unsupported photo produces a silhouette in the preview.
       if (await snapshotPhoto(bucket, path, photo, purgeAt).catch(() => false)) card.photos.push(photo.id);

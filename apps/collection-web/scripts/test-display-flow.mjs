@@ -145,8 +145,16 @@ try {
   await button('Enlarge photo').click();
   const photos = page.locator('.d1-viewer');
   await photos.getByRole('heading', { name: weller }).waitFor();
-  assert.equal(await photos.getByText(/Photo 1 of 1/).count(), 0);
-  assert.equal(await photos.getByRole('group', { name: 'All bottle photos' }).count(), 0);
+  if (process.argv.includes('--flat-photos')) {
+    await photos.getByText('Photo 1 of 2', { exact: false }).waitFor();
+    assert.equal(await photos.getByRole('group', { name: 'All bottle photos' }).getByRole('button').count(), 2);
+    await button('Show photo 2').click();
+    await photos.getByText('Photo 2 of 2', { exact: true }).waitFor();
+    await assertFittedPhoto();
+    await button('Show photo 1, cover photo').click();
+  } else {
+    assert.equal(await photos.getByRole('group', { name: 'All bottle photos' }).count(), 0);
+  }
   await assertFittedPhoto();
   await shot('weller-fit');
   await button('Zoom in').click();
@@ -215,6 +223,12 @@ try {
   await button(stagg).click();
   const detail = page.getByRole('dialog', { name: 'Bottle facts', exact: true });
   await detail.getByRole('heading', { name: stagg }).waitFor();
+  await detail.getByRole('button', { name: 'View bottle photos' }).click();
+  await assertFittedPhoto();
+  assert.equal(await photos.getByText(/Photo 1 of 1/).count(), 0);
+  assert.equal(await photos.getByRole('group', { name: 'All bottle photos' }).count(), 0);
+  await page.keyboard.press('Escape');
+  await detail.getByRole('button', { name: 'View bottle photos' }).waitFor();
   await page.keyboard.press('Escape');
   assert.equal(await button(stagg).evaluate((el) => el === document.activeElement), true);
   await button('Everything').click();
@@ -228,7 +242,9 @@ try {
   await viewer.getByRole('button', { name: 'Zoom in' }).click();
   await viewer.getByText('150%', { exact: true }).waitFor();
   await page.keyboard.press('ArrowRight');
+  await viewer.getByText('Photo 3 of 3', { exact: true }).waitFor();
   await viewer.getByText('100%', { exact: true }).waitFor();
+  await assertFittedPhoto();
   for (const key of ['Tab', 'Shift+Tab'])
     for (let i = 0; i < 14; i++) {
       await page.keyboard.press(key);

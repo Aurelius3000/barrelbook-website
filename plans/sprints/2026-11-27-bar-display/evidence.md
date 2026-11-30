@@ -42,3 +42,9 @@ These captures are included for PR review. The browser scripts reproduce them in
 ## Before hosted enablement
 
 Hosted Bar Display is disabled by default. Review the hosting identity’s least-privilege storage access and configure snapshot retention for the display-specific Firestore collection groups `webDisplaySessions`, `webDisplayPages` and `webDisplayPhotos` using `purgeAt`. The eight-hour access cutoff already runs in application code. Plan how to retire or isolate tabs running a version that predates the handoff, since those tabs cannot participate in its browser lock. Verify the real Apple/Google authentication flow and physical display fullscreen, wake lock and sleep/resume behavior on the intended device. These hosted and physical checks remain open.
+
+## November 29 · Bottle photo filenames
+
+The preview accepts recorded photos under the selected bottle directory and flat JPEG filenames of the form `<bottleId>_<index>_<timestamp>.jpg` under the signed-in owner's bottles directory. The hosted-service regression passed both forms through the snapshot writer. It observed zero Storage requests for a foreign bucket or owner, another bottle, a similar bottle ID, and a filename followed by an extra path segment.
+
+With Alice’s standard loopback fixture seeded, run `node scripts/local-fixture.mjs --display-photos-only` from the collection app. It gives Weller two synthetic fixture photos and Booker’s three, using flat names and encoded Firebase URLs. Run `BB_LOCAL_WEB_PORT=4187 node scripts/test-display-flow.mjs --flat-photos`, adding `--webkit` and/or `--tablet` for the other combinations. All four combinations passed at 1366 × 768 and 1024 × 768. Each displayed all five photos and checked the single-photo gallery on Stagg. The collection app passed 168 tests, lint, TypeScript and the local production build. Hosted operation with production IAM still needs a separately approved pilot.
