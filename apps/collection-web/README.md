@@ -50,6 +50,31 @@ The fixture adapter reads the eight retained prototype bottle images under `plan
 
 The staging helpers (`dev:staging`, `build:staging`, `start:staging`) read an operator-provided ignored `.env.staging.local`. They require the previously approved staging project and localhost origin. Live configuration, native testing, backend deployments, and production changes need explicit approval.
 
+### Staging-v2 (Ask B.B. web pilot)
+
+Ask B.B. appears only when the app runs against `barrelbook-staging-v2` with its web app `1:387460631515:web:d70b9207059b90c55075fe` at `http://localhost:4182`. There is no hosted staging web app. The staging-v2 helpers serve that build locally:
+
+```sh
+npm run build:staging-v2
+npm run start:staging-v2   # or dev:staging-v2
+```
+
+They read an ignored `.env.staging-v2.local` (mode 600) with these names:
+
+| Name | Value |
+|---|---|
+| `NEXT_PUBLIC_FIREBASE_API_KEY`, `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN`, `NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET` | the web app's config: `firebase.googleapis.com/v1beta1/projects/barrelbook-staging-v2/webApps/<app ID>/config` |
+| `NEXT_PUBLIC_FIREBASE_PROJECT_ID` | `barrelbook-staging-v2` |
+| `NEXT_PUBLIC_FIREBASE_APP_ID` | the app ID above |
+| `NEXT_PUBLIC_FIREBASE_FUNCTIONS_REGION` | `us-central1` |
+| `NEXT_PUBLIC_FIREBASE_APPCHECK_SITE_KEY` | `siteKey` from `firebaseappcheck.googleapis.com/v1/projects/387460631515/apps/<app ID>/recaptchaEnterpriseConfig` |
+| `NEXT_PUBLIC_USE_FIREBASE_EMULATORS` | `false` |
+| `BARRELBOOK_PILOT_ORIGIN` | `http://localhost:4182` |
+| `BARRELBOOK_WEB_ACCESS_MODE` | `pilot` |
+| `BARRELBOOK_PILOT_UIDS` | the staging-v2 `askBBTurn` service's `ASK_BB_WEB_PILOT_UIDS` |
+
+Write the file with a script that prints no values. `/api/pilot-access` verifies sign-ins with this machine's Application Default Credentials (`gcloud auth application-default login`); the launcher sets `GOOGLE_CLOUD_QUOTA_PROJECT=barrelbook-staging-v2` for its own process, because Identity Toolkit refuses user credentials without a quota project. The build goes to `.next-staging-v2`, apart from the older staging build.
+
 The Git import and verification record is in [baseline.md](../../plans/sprints/2026-11-27-collection-app-baseline/baseline.md).
 
 ## Local review adjustment · November 27, 2026

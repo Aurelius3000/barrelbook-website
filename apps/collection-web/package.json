@@ -14,7 +14,10 @@
     "dev:emulator": "node scripts/dev-emulator.mjs",
     "dev:staging": "node --env-file=.env.staging.local scripts/local-staging.mjs dev",
     "build:staging": "node --env-file=.env.staging.local scripts/local-staging.mjs build",
-    "start:staging": "node --env-file=.env.staging.local scripts/local-staging.mjs start"
+    "start:staging": "node --env-file=.env.staging.local scripts/local-staging.mjs start",
+    "dev:staging-v2": "node --env-file=.env.staging-v2.local scripts/local-staging-v2.mjs dev",
+    "build:staging-v2": "node --env-file=.env.staging-v2.local scripts/local-staging-v2.mjs build",
+    "start:staging-v2": "node --env-file=.env.staging-v2.local scripts/local-staging-v2.mjs start"
   },
   "dependencies": {
     "@vercel/oidc": "4.0.8",
