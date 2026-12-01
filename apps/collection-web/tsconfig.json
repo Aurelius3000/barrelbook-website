@@ -32,7 +32,9 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     ".next-staging/types/**/*.ts",
-    ".next-staging/dev/types/**/*.ts"
+    ".next-staging/dev/types/**/*.ts",
+    ".next-staging-v2/types/**/*.ts",
+    ".next-staging-v2/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"
