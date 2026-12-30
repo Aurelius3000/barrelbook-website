@@ -22,9 +22,9 @@ export default function PrivacyPage() {
           <aside aria-labelledby="advance-notice" className="mt-6 rounded-xl border border-[#78441f] bg-[#21170f] p-5 sm:p-6 print:hidden">
             <h2 id="advance-notice" className="text-xl font-semibold text-[#ffbd87]">Upcoming privacy changes</h2>
             <p className="mt-2 leading-relaxed text-gray-100">
-              We plan to add Anthropic alongside OpenAI. The proposed policy replaces the 30-day
-              limit on AI data retention with each provider’s own retention rules. Providers may
-              process requests outside the United States.
+              We’re adding Anthropic alongside OpenAI to support our existing AI features.
+              We’re also clarifying how our AI providers handle, retain and process information,
+              with links to their current privacy and data retention policies.
             </p>
             <p className="mt-2 leading-relaxed text-gray-100">
               In the updated app, you’ll choose whether to use AI features. Separately, you can
