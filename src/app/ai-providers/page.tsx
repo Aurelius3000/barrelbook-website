@@ -32,7 +32,7 @@ export default function AIProvidersPage() {
     <main className="min-h-screen bg-[#0A0A0A] text-white print:bg-white print:text-black">
       <PrivacyHeader />
       <div className="mx-auto max-w-3xl px-5 pt-24 pb-16 leading-relaxed sm:px-8 print:pt-0 print:[&_a]:text-black print:[&_p]:text-black">
-        <Link className={privacyLink} href="/privacy">← Current Privacy Policy</Link>
+        <Link className={privacyLink} href="/privacy">← Privacy Policy</Link>
         <h1 className="mt-6 mb-4 text-4xl font-semibold tracking-tight md:text-5xl">BarrelBook AI Providers</h1>
         <p className="text-lg text-gray-200">
           BarrelBook uses commercial AI services. One or more providers may process a request.
@@ -61,10 +61,8 @@ export default function AIProvidersPage() {
         <section className="mt-7 border-t border-[#383838] pt-6">
           <h2 className="mb-3 text-2xl font-semibold">Your information and choices</h2>
           <p className="text-gray-200">
-            The <Link href="/privacy/upcoming" className={privacyLink}>upcoming Privacy Policy</Link> explains
-            what we plan to share for scans, bottle research, Ask B.B. and Flights. In the updated app,
-            we’ll ask for your permission first. If you choose <strong>Not Now</strong>, we’ll ask
-            again only when you try an AI feature.
+            Our <Link href="/privacy" className={privacyLink}>Privacy Policy</Link> explains
+            what information we share, how it’s handled and which choices are available to you.
           </p>
           <p className="mt-5 text-gray-300">
             For privacy questions, contact <a href="mailto:info@barrelbook.app" className={privacyLink}>info@barrelbook.app</a>.
