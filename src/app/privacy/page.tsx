@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import AugustPolicy from "./2026-08-01/AugustPolicy";
 import PrivacyDocument, { privacyLink } from "./PrivacyDocument";
-import { proposedDate } from "./proposed-date";
+import { timingNotice } from "./proposed-date";
 
 export const metadata = {
   title: "Privacy Policy",
@@ -22,16 +22,17 @@ export default function PrivacyPage() {
           <aside aria-labelledby="advance-notice" className="mt-6 rounded-xl border border-[#78441f] bg-[#21170f] p-5 sm:p-6 print:hidden">
             <h2 id="advance-notice" className="text-xl font-semibold text-[#ffbd87]">Upcoming privacy changes</h2>
             <p className="mt-2 leading-relaxed text-gray-100">
-              We’re adding Anthropic alongside OpenAI to support our existing AI features.
-              We’re also clarifying how our AI providers handle, retain and process information,
-              with links to their current privacy and data retention policies.
+              We plan to add Anthropic alongside OpenAI for the AI features you already use.
+              Our updated policy explains what we share and links to each provider’s current
+              privacy and data retention policies.
             </p>
             <p className="mt-2 leading-relaxed text-gray-100">
-              In the updated app, you’ll choose whether to use AI features. Separately, you can
-              choose emails and push notifications tailored to your collection and app activity.
+              The updated app will ask before sharing your information with AI providers.
+              As new email and push options become available, you can opt in separately.
+              We may use your collection and app activity to tailor the messages you choose.
             </p>
             <p className="mt-2 leading-relaxed">
-              We’re aiming for {proposedDate}. The August 1 policy below remains in effect.
+              {timingNotice} The August 1, 2026 policy below remains in effect.
               No action is needed today.
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">

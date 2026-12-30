@@ -4,7 +4,9 @@ test("advance notice keeps the August policy in force", async ({ page }) => {
   await page.goto("/privacy");
   const current = page.locator("article");
   const notice = page.getByRole("complementary", { name: "Upcoming privacy changes" });
-  await expect(notice).toContainText("January 13, 2027");
+  await expect(notice).toContainText("We’ll post the effective date here");
+  await expect(notice).not.toContainText(/January 13|Settings under Communications/);
+  await expect(notice).toContainText("you can opt in separately");
   await expect(notice).toContainText("remains in effect");
   await expect(notice.getByRole("link", { name: "AI Providers" })).toHaveAttribute("href", "/ai-providers");
   await expect(current).toContainText("currently OpenAI");
@@ -13,7 +15,10 @@ test("advance notice keeps the August policy in force", async ({ page }) => {
   await notice.getByRole("link", { name: "Review upcoming policy" }).click();
   await expect(page).toHaveURL(/\/privacy\/upcoming$/);
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
-  await expect(page.getByText("Proposed effective date: January 13, 2027")).toBeVisible();
+  await expect(page.getByText("We’ll post the effective date here", { exact: false })).toBeVisible();
+  await expect(page.locator("body")).not.toContainText("January 13");
+  await expect(current).toContainText("As new email and push options become available");
+  await expect(current).toContainText("do not sign you up for new messages");
   await expect(current.locator("h2")).toHaveCount(11);
   await expect(current).toContainText("Photos sent for AI extraction are never used to train AI models.");
   await expect(current).toContainText("Each marketing email also has an unsubscribe link.");

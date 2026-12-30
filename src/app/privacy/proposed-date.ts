@@ -1,2 +1,2 @@
-// Display only. Changing the current policy requires a separate release.
-export const proposedDate = "January 13, 2027";
+// Review copy only. Confirm timing separately before publishing either version.
+export const timingNotice = "We’ll post the effective date here before the changes take effect.";

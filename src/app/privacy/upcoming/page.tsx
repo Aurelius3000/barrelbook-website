@@ -1,6 +1,6 @@
 import Link from "next/link";
 import PrivacyDocument, { privacyLink } from "../PrivacyDocument";
-import { proposedDate } from "../proposed-date";
+import { timingNotice } from "../proposed-date";
 
 export const metadata = {
   title: "Upcoming Privacy Policy",
@@ -15,7 +15,7 @@ export default function UpcomingPrivacyPage() {
       title="Upcoming Privacy Policy"
       details={
         <>
-          <p className="mt-3 font-semibold text-[#ffbd87] print:text-black">Proposed effective date: {proposedDate}</p>
+          <p className="mt-3 font-semibold text-[#ffbd87] print:text-black">{timingNotice}</p>
           <p className="mt-2">
             This preview is not yet in effect. The <Link className={privacyLink} href="/privacy">current policy</Link> still applies.
           </p>
@@ -36,7 +36,7 @@ export default function UpcomingPrivacyPage() {
       <h3>Information You Provide</h3>
       <ul>
         <li><strong>Account Information:</strong> Email address, password, display name, and age verification (21+).</li>
-        <li><strong>Communication Preferences:</strong> We record which messages you choose, when and how you decide, and the wording you saw. We use your email address to deliver email and a device token to deliver push notifications.</li>
+        <li><strong>Communication Preferences:</strong> When you set a messaging preference, we record which messages you choose, when and how you decide, and the wording you saw. We use your email address to deliver email and a device token to deliver push notifications.</li>
         <li><strong>Bottle Data:</strong> Information you add or confirm about bottles (brand, release, proof, fill level, notes, etc.).</li>
         <li><strong>Photos &amp; Media:</strong> Images you capture or upload of bottles.</li>
         <li><strong>Ask B.B. Conversations:</strong> Questions you ask, AI responses, and feedback you give. Conversation history is stored on your device, and Ask B.B. uses recent history to continue the conversation. Separately, and only if you opt in to the Ask B.B. improvement program, we collect limited information about how you use Ask B.B., and temporary copies of your future questions and answers are stored on our servers with your user ID and diagnostic metadata so a small number of authorized BarrelBook staff can review quality.</li>
@@ -139,7 +139,7 @@ export default function UpcomingPrivacyPage() {
         <li><strong>Featured Photos:</strong> If available, you choose which photos, if any, appear on public bottle pages, and you can unfeature them at any time.</li>
         <li><strong>Connected Services:</strong> You can review and revoke access in the connected service’s settings.</li>
         <li><strong>AI Features:</strong> You can allow AI features or withdraw permission in BarrelBook Settings. Withdrawing permission stops future requests but cannot recall information already sent.</li>
-        <li><strong>Communications:</strong> In Settings, choose which emails and push notifications you want or turn them off at any time. Each marketing email also has an unsubscribe link. Friend alerts are separate. Declining marketing does not affect your subscription, collection or AI choices. You may still receive important account, security and policy notices.</li>
+        <li><strong>Communications:</strong> As new email and push options become available, you can opt in separately and change your choices in Settings at any time. Each marketing email also has an unsubscribe link. Existing friend alerts and first-bottle reminders do not sign you up for new messages. Declining marketing does not affect your subscription, collection or AI choices. You may still receive important account, security and policy notices.</li>
         <li><strong>Ask B.B. Improvement Program:</strong> If available, participation (usage analytics and conversation review) is opt-in, applies only to future conversations, and is never required to use Ask B.B. You can withdraw consent and delete captured conversations at any time in settings. Opting out does not turn off conversation history or Ask B.B. itself.</li>
       </ul>
 
