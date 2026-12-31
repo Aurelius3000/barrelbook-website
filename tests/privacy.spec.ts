@@ -16,10 +16,11 @@ test("the current policy matches the complete August version, including the rete
   await expect(page.locator('a[href="/privacy/2025-09-17"]')).toBeVisible();
 });
 
-test("December is archived and links back to the current policy", async ({ page }) => {
+test("the December policy is unlisted but still available by direct link", async ({ page }) => {
   await page.goto("/privacy");
-  await page.getByRole("link", { name: "December 30, 2026" }).click();
-  await expect(page).toHaveURL(/\/privacy\/2026-12-30$/);
+  await expect(page.locator('a[href="/privacy/2026-12-30"]')).toHaveCount(0);
+  await expect(page.locator("main")).not.toContainText("December 30, 2026");
+  await page.goto("/privacy/2026-12-30");
   await expect(page.getByText("Archived policy · Published December 30, 2026")).toBeVisible();
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
   await expect(page.getByRole("link", { name: "Current policy" })).toHaveAttribute("href", "/privacy");
