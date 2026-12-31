@@ -6,6 +6,7 @@ import { readFile } from 'node:fs/promises';
 import { initializeApp } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
 import { getFirestore, Timestamp, FieldValue } from 'firebase-admin/firestore';
+import sharp from 'sharp';
 import { getStorage } from 'firebase-admin/storage';
 
 const projectId = 'demo-barrelbook-web';
@@ -29,11 +30,22 @@ const samples = [
   ['fitzgerald', 'Old Fitzgerald 10 Year', 'Heaven Hill', 100],
   ['elijah', 'Elijah Craig Barrel Proof', 'Heaven Hill', 124.2],
 ];
+async function flatPhotoURLs(id, images) {
+  const urls = [];
+  for (const [index, bytes] of images.entries()) {
+    const file = bucket.file(`users/web-qa-alice/bottles/${id}_${index}_1700000000.${index + 1}.jpg`);
+    await file.save(bytes, { metadata: { contentType: 'image/jpeg' } });
+    urls.push(`https://firebasestorage.googleapis.com/v0/b/${bucket.name}/o/${encodeURIComponent(file.name)}?alt=media`);
+  }
+  return urls;
+}
+
+const bookersFiles = ['bookers-1-front.jpg', 'bookers-2-batch.jpg', 'bookers-3-back.jpg'];
+
 async function seedBookers() {
   const id = 'bottle-004';
-  const files = ['bookers-1-front.jpg', 'bookers-2-batch.jpg', 'bookers-3-back.jpg'];
   const imageURLs = [];
-  for (const filename of files) {
+  for (const filename of bookersFiles) {
     const file = bucket.file(`users/web-qa-alice/bottles/${id}/${filename}`);
     const bytes = await readFile(new URL(`../tests/fixtures/${filename}`, import.meta.url));
     await file.save(bytes, { metadata: { contentType: 'image/jpeg' } });
@@ -43,6 +55,19 @@ async function seedBookers() {
     name: 'Booker’s Barry’s Batch', release: '2025-01 · Barry’s Batch', proof: 125.7,
     ageStatement: '7 years, 2 months, 4 days', imageURLs, primaryImageIndex: 0,
   });
+}
+async function seedWellerPhotos() {
+  const image = await readFile(new URL('../../../plans/sprints/2026-10-24-web-collection/prototype/public/bottles/weller.png', import.meta.url));
+  const front = await sharp(image).jpeg().toBuffer();
+  const detail = await sharp(image).resize(450, 450, { fit: 'cover' }).jpeg().toBuffer();
+  const id = 'bottle-002';
+  await db.doc(`users/web-qa-alice/bottles/${id}`).update({ imageURLs: await flatPhotoURLs(id, [front, detail]) });
+}
+if (process.argv.includes('--display-photos-only')) {
+  const images = await Promise.all(bookersFiles.map(file => readFile(new URL(`../tests/fixtures/${file}`, import.meta.url))));
+  await db.doc('users/web-qa-alice/bottles/bottle-004').update({ imageURLs: await flatPhotoURLs('bottle-004', images) });
+  await seedWellerPhotos();
+  process.exit(0);
 }
 if (process.argv.includes('--bookers-only')) {
   await seedBookers();
