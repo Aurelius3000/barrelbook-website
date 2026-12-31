@@ -1,10 +1,30 @@
 import { expect, test } from "@playwright/test";
 
-test("current policy describes the rollout and links to provider policies and the August archive", async ({ page }) => {
+test("the current policy matches the complete August version, including the retention terms", async ({ page }) => {
+  await page.goto("/privacy/2026-08-01");
+  const article = page.locator("article");
+  const august = await article.innerText();
+  await page.goto("/privacy/upcoming");
+  await expect(page).toHaveURL(/\/privacy$/);
+  await expect(page.getByText("Current version · August 1, 2026")).toBeVisible();
+  await expect(article.locator("h2")).toHaveCount(11);
+  expect(await article.innerText()).toEqual(august);
+  await expect(article).toContainText("currently OpenAI");
+  await expect(article).toContainText("up to 30 days for abuse monitoring");
+  await expect(article).toContainText("≤30 days for quality assurance");
+  await expect(page.locator("main")).not.toContainText(/What’s changed|shared AI control|new email and push options/);
+  await expect(page.locator('a[href="/privacy/2025-09-17"]')).toBeVisible();
+});
+
+test("December is archived and links back to the current policy", async ({ page }) => {
   await page.goto("/privacy");
+  await page.getByRole("link", { name: "December 30, 2026" }).click();
+  await expect(page).toHaveURL(/\/privacy\/2026-12-30$/);
+  await expect(page.getByText("Archived policy · Published December 30, 2026")).toBeVisible();
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+  await expect(page.getByRole("link", { name: "Current policy" })).toHaveAttribute("href", "/privacy");
   const current = page.locator("article");
   const notice = page.getByRole("complementary", { name: "What’s changed" });
-  await expect(page.getByText("Effective December 30, 2026", { exact: true })).toBeVisible();
   await expect(notice).toContainText("you can opt in separately");
   await expect(notice).toContainText("retention periods can vary");
   await expect(notice.getByRole("link", { name: "AI Providers" })).toHaveAttribute("href", "/ai-providers");
@@ -18,11 +38,6 @@ test("current policy describes the rollout and links to provider policies and th
   await expect(current.locator('a[href="/ai-providers"]')).toHaveCount(2);
   await page.getByRole("link", { name: "August 1, 2026 policy" }).click();
   await expect(page).toHaveURL(/\/privacy\/2026-08-01$/);
-  await expect(current).toContainText("currently OpenAI");
-  await expect(current).toContainText("≤30 days for quality assurance");
-  await expect(notice).toHaveCount(0);
-  await page.goto("/privacy/upcoming");
-  await expect(page).toHaveURL(/\/privacy$/);
 });
 
 test("provider status and the policy are accessible", async ({ page }) => {
