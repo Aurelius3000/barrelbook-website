@@ -16,7 +16,6 @@ export default function PrivacyPage() {
           <p>Current version · August 1, 2026</p>
           <p className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-sm">
             <span>Policy archive</span>
-            <Link className={privacyLink} href="/privacy/2026-12-30">December 30, 2026</Link>
             <Link className={privacyLink} href="/privacy/2025-09-17">September 17, 2025</Link>
           </p>
         </>
